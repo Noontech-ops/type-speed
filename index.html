@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Speed</title>
+  <meta name="description" content="A typing test that reveals your rhythm fingerprint — where you pause, which combos slow you down, and what your typing says about you.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Type Speed</h1>
+      <p>Your typing rhythm is a fingerprint. See yours.</p>
+    </header>
+
+    <div class="mode-select">
+      <button class="mode-btn active" id="mode-standard">Standard</button>
+      <button class="mode-btn" id="mode-free">Free Type</button>
+    </div>
+
+    <div class="mode-select" id="passage-select">
+      <button class="passage-btn mode-btn active">Easy</button>
+      <button class="passage-btn mode-btn">Medium</button>
+      <button class="passage-btn mode-btn">Hard</button>
+    </div>
+
+    <div class="timer-select" id="timer-select" style="display:none">
+      <button class="timer-btn" data-time="30">30s</button>
+      <button class="timer-btn active" data-time="60">60s</button>
+      <button class="timer-btn" data-time="90">90s</button>
+    </div>
+
+    <div id="timer-display" class="timer-display" style="display:none">
+      <div class="time" id="timer-value">60</div>
+    </div>
+
+    <div class="test-area" id="test-area">
+      <div class="prompt-text" id="prompt-text"></div>
+      <textarea class="free-input" id="free-input" style="display:none" placeholder="Start typing anything..."></textarea>
+      <div class="start-prompt" id="start-prompt">Start typing to begin the test...</div>
+    </div>
+
+    <div class="live-stats" id="live-stats" style="display:none">
+      <div class="live-stat">
+        <div class="value" id="live-wpm">0</div>
+        <div class="label">WPM</div>
+      </div>
+      <div class="live-stat">
+        <div class="value" id="live-accuracy">100</div>
+        <div class="label">Accuracy %</div>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="personality-card">
+        <div class="type" id="personality-type"></div>
+        <div class="desc" id="personality-desc"></div>
+      </div>
+
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <h2 class="section-header">Rhythm Waveform</h2>
+      <div class="chart-wrap">
+        <canvas id="waveform-canvas"></canvas>
+      </div>
+
+      <h2 class="section-header">Speed Over Time</h2>
+      <div class="chart-wrap">
+        <canvas id="speed-canvas"></canvas>
+      </div>
+
+      <h2 class="section-header">Keyboard Heatmap</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Green = fast approach, Red = slow. Numbers show average flight time in ms.</p>
+      <div class="keyboard-wrap" id="keyboard-heatmap"></div>
+
+      <h2 class="section-header">Digraph Speed</h2>
+      <div class="digraph-wrap" id="digraph-container"></div>
+
+      <h2 class="section-header">Fatigue Check</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Your WPM split into quarters — does speed drop over time?</p>
+      <div class="fatigue-bar" id="fatigue-bar"></div>
+
+      <h2 class="section-header">Pause Insights</h2>
+      <div class="pause-insights" id="pause-insights"></div>
+
+      <button class="reset-btn" id="reset-btn">Try Again</button>
+    </div>
+
+    <footer>
+      <a href="https://github.com/Noontech-ops/type-speed">GitHub</a>
+    </footer>
+  </div>
+
+  <script src="passages.js"></script>
+  <script src="capture.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
