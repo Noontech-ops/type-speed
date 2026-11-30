@@ -36,6 +36,10 @@ Static site. Vanilla HTML/CSS/JS. No dependencies, no build step, no data leaves
 
 Open `index.html` in a browser.
 
+## Live
+
+[Try it here](https://noontech-ops.github.io/type-speed/)
+
 ## Run Tests
 
 ```bash
